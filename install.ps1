@@ -10,11 +10,10 @@ $Log    = Join-Path $AppDir "yt-rekordbox.log"
 $Task   = "yt-rekordbox"
 
 # yt-dlp needs ffmpeg for tags/artwork and deno to solve YouTube's JS challenges.
-$tools = @{ "yt-dlp" = "yt-dlp.yt-dlp"; "ffmpeg" = "Gyan.FFmpeg"; "deno" = "DenoLand.Deno" }
-foreach ($tool in $tools.Keys) {
+# Install them yourself first, e.g.: choco install yt-dlp ffmpeg deno -y
+foreach ($tool in "yt-dlp", "ffmpeg", "deno") {
     if (-not (Get-Command $tool -ErrorAction SilentlyContinue)) {
-        Write-Host "Installing $tool..."
-        winget install --exact --id $tools[$tool] --accept-source-agreements --accept-package-agreements
+        throw "$tool not found on PATH. Install it (choco install $tool -y), reopen PowerShell, re-run."
     }
 }
 
