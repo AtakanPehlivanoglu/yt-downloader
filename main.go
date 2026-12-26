@@ -40,7 +40,12 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	appDir := filepath.Join(home, "Library", "Application Support", "yt-rekordbox")
+	// macOS: ~/Library/Application Support, Windows: %AppData%.
+	configDir, err := os.UserConfigDir()
+	if err != nil {
+		log.Fatal(err)
+	}
+	appDir := filepath.Join(configDir, "yt-rekordbox")
 	if err := os.MkdirAll(appDir, 0o755); err != nil {
 		log.Fatal(err)
 	}
