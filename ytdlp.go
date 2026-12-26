@@ -27,6 +27,7 @@ func (s *server) download(ctx context.Context, id string) (string, error) {
 	cmd := exec.CommandContext(ctx, "yt-dlp", s.ytdlpArgs(id)...)
 	cmd.Stdout = &stdout
 	cmd.Stderr = &stderr
+	hideWindow(cmd)
 
 	if err := cmd.Run(); err != nil {
 		if errors.Is(ctx.Err(), context.DeadlineExceeded) {
